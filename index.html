@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão de Funcionários</title>
+</head>
+<body>
+  <h1>Gestão de Funcionários</h1>
+
+  <h2 id="titulo-form">Cadastrar funcionário</h2>
+  <form id="form-funcionario">
+    <label>Nome: <input type="text" id="nome" required></label><br><br>
+    <label>Idade: <input type="number" id="idade" min="14" required></label><br><br>
+    <label>Cargo: <input type="text" id="cargo" required></label><br><br>
+    <label>Salário: <input type="number" id="salario" min="0" step="0.01" required></label><br><br>
+    <button type="submit" id="btn-salvar">Cadastrar</button>
+    <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+  </form>
+
+  <h2>Funcionários cadastrados</h2>
+  <label>Buscar por nome: <input type="text" id="busca" placeholder="Digite para filtrar"></label>
+  <br><br>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Cargo</th>
+        <th>Salário</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-funcionarios"></tbody>
+  </table>
+
+  <h2>Relatórios</h2>
+  <button type="button" id="btn-relatorios">Gerar relatórios</button>
+  <div id="relatorios"></div>
+
+  <script src="Funcionario.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
