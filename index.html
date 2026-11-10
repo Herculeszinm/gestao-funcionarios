@@ -10,9 +10,9 @@
 
   <h2 id="titulo-form">Cadastrar funcionário</h2>
   <form id="form-funcionario">
-    <label>Nome: <input type="text" id="nome" required></label><br><br>
-    <label>Idade: <input type="number" id="idade" min="14" required></label><br><br>
-    <label>Cargo: <input type="text" id="cargo" required></label><br><br>
+    <label>Nome: <input type="text" id="nome" required maxlength="60" pattern="\p{L}[\p{L}' .\-]*" title="Use apenas letras, espaços, apóstrofo, hífen ou ponto (sem números)"></label><br><br>
+    <label>Idade: <input type="number" id="idade" min="14" max="120" required></label><br><br>
+    <label>Cargo: <input type="text" id="cargo" required maxlength="60" pattern=".*\p{L}.*" title="O cargo precisa conter letras (não pode ser só números)"></label><br><br>
     <label>Salário: <input type="number" id="salario" min="0" step="0.01" required></label><br><br>
     <button type="submit" id="btn-salvar">Cadastrar</button>
     <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>

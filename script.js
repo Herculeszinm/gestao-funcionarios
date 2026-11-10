@@ -120,6 +120,15 @@ const lerFormulario = () => ({
   salario: parseFloat(campos.salario.value),
 });
 
+/* =========================================================
+   Validações (além das do HTML, por segurança)
+   ========================================================= */
+// Nome: começa com letra; só letras, espaços, apóstrofo, hífen e ponto
+const nomeValido = nome => /^\p{L}[\p{L}' .-]*$/u.test(nome);
+
+// Cargo: precisa ter pelo menos uma letra (aceita "Analista N1", rejeita "123")
+const cargoValido = cargo => /\p{L}/u.test(cargo);
+
 function sairDoModoEdicao() {
   idEmEdicao = null;
   tituloForm.textContent = "Cadastrar funcionário";
@@ -162,6 +171,18 @@ function excluir(id) {
 form.addEventListener("submit", evento => {
   evento.preventDefault();
   const dados = lerFormulario();
+
+  if (!nomeValido(dados.nome)) {
+    alert("Nome inválido: use apenas letras, espaços, apóstrofo, hífen ou ponto (sem números).");
+    campos.nome.focus();
+    return;
+  }
+
+  if (!cargoValido(dados.cargo)) {
+    alert("Cargo inválido: precisa conter letras, não pode ser só números.");
+    campos.cargo.focus();
+    return;
+  }
 
   if (idEmEdicao === null) {
     const novo = new Funcionario(proximoId++, dados.nome, dados.idade, dados.cargo, dados.salario);
