@@ -1,8 +1,9 @@
 services:
   web:
     build: .
+    container_name: gestao-funcionarios
     ports:
       - "8080:80"
     volumes:
-      # Monta a pasta do projeto: editou o código, deu F5 no navegador
-      - ./:/usr/share/nginx/html:ro
+      # Durante o desenvolvimento, editar os arquivos reflete direto no container
+      - .:/usr/share/nginx/html:ro

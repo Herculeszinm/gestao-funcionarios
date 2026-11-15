@@ -1,30 +1,30 @@
-# Sistema de Gestão de Funcionários
+# Gestão de Funcionários
 
-CRUD de funcionários em HTML + JavaScript puro, com relatórios usando
-`filter`, `map`, `reduce` e `Set`.
+Sistema de cadastro de funcionários de uma startup de tecnologia, feito com HTML, CSS, JavaScript puro e Bootstrap 5.
 
-## Como rodar (Docker)
+## Arquivos
+
+- `index.html` – estrutura da página
+- `style.css` – estilos próprios
+- `script.js` – classe `Funcionario`, CRUD e relatórios
+
+## Como rodar com Docker
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
 
-Acesse http://localhost:8080
+Abra http://localhost:8080
 
-## Estrutura
-
-- `index.html`: formulário, tabela e área de relatórios
-- `Funcionario.js`: classe `Funcionario` (construtor, get/set, toString)
-- `script.js`: eventos, CRUD, arrow functions e relatórios
-- `Dockerfile` / `docker-compose.yml`: ambiente de desenvolvimento
+Para parar: `docker compose down`
 
 ## Versionamento
 
 ```bash
 git init
 git add .
-git commit -m "feat: sistema de gestão de funcionários"
+git commit -m "Sistema de gestão de funcionários"
 git branch -M main
-git remote add origin <URL_DO_REPOSITORIO>
+git remote add origin https://github.com/SEU_USUARIO/gestao-funcionarios.git
 git push -u origin main
 ```
