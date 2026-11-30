@@ -1,33 +1,35 @@
 class Funcionario {
-  #id;
-  #nome;
-  #idade;
-  #cargo;
-  #salario;
-
   constructor(id, nome, idade, cargo, salario) {
-    this.#id = id;
-    this.#nome = nome;
-    this.#idade = idade;
-    this.#cargo = cargo;
-    this.#salario = salario;
+    this._id = id;
+    this.nome = nome;
+    this.idade = idade;
+    this.cargo = cargo;
+    this.salario = salario;
   }
 
-  get id() { return this.#id; }
+  // Getters e setters
+  get id() { return this._id; }
 
-  get nome() { return this.#nome; }
-  set nome(valor) { this.#nome = valor; }
+  get nome() { return this._nome; }
+  set nome(valor) { this._nome = String(valor).trim(); }
 
-  get idade() { return this.#idade; }
-  set idade(valor) { this.#idade = valor; }
+  get idade() { return this._idade; }
+  set idade(valor) { this._idade = Number(valor); }
 
-  get cargo() { return this.#cargo; }
-  set cargo(valor) { this.#cargo = valor; }
+  get cargo() { return this._cargo; }
+  set cargo(valor) { this._cargo = String(valor).trim(); }
 
-  get salario() { return this.#salario; }
-  set salario(valor) { this.#salario = valor; }
+  get salario() { return this._salario; }
+  set salario(valor) { this._salario = Number(valor); }
 
   toString() {
-    return `[${this.#id}] ${this.#nome}, ${this.#idade} anos, ${this.#cargo}, R$ ${this.#salario.toFixed(2)}`;
+    const salarioFormatado = this.salario.toLocaleString(
+      'pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }
+    );
+
+    return `${this.nome} - ${this.idade} anos - ${this.cargo} - ${salarioFormatado}`;
   }
 }
